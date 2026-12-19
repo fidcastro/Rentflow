@@ -146,25 +146,25 @@ export function ModernDashboard() {
   const trendHasData = trend.some(t => t.collected > 0);
 
   return (
-    <div className="rf-dash">
+    <div className="dsh-dash">
       <PageTop onRefresh={refresh} refreshing={refreshing} onExport={exportCsv} unmatched={unmatchedCount} updatedAt={summary.dataUpdatedAt} />
 
-      <section className="rf-hero" aria-label="This month's collection">
-        <div className="rf-hero-main">
-          <p className="rf-eyebrow">{MONTHS[today.getMonth()]} {today.getFullYear()} · rent collected</p>
-          <p className="rf-hero-value">{formatMoney(collected)}</p>
-          <p className="rf-hero-sub">of {formatMoney(expected)} expected from active leases</p>
-          <div className="rf-progress" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(rate)} aria-label="Collection rate">
+      <section className="dsh-hero" aria-label="This month's collection">
+        <div className="dsh-hero-main">
+          <p className="dsh-eyebrow">{MONTHS[today.getMonth()]} {today.getFullYear()} · rent collected</p>
+          <p className="dsh-hero-value">{formatMoney(collected)}</p>
+          <p className="dsh-hero-sub">of {formatMoney(expected)} expected from active leases</p>
+          <div className="dsh-progress" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(rate)} aria-label="Collection rate">
             <span style={{ width: `${rate}%` }} />
           </div>
-          <div className="rf-hero-foot">
-            <span className={`rf-chip rf-chip-${rateTone}`}>{Math.round(rate)}% collected</span>
-            <span className="rf-muted">{outstanding > 0 ? `${formatMoney(outstanding)} still to come in` : expected > 0 ? "Fully collected this month" : "No active leases billed yet"}</span>
+          <div className="dsh-hero-foot">
+            <span className={`dsh-chip dsh-chip-${rateTone}`}>{Math.round(rate)}% collected</span>
+            <span className="dsh-muted">{outstanding > 0 ? `${formatMoney(outstanding)} still to come in` : expected > 0 ? "Fully collected this month" : "No active leases billed yet"}</span>
           </div>
         </div>
-        <div className="rf-hero-side">
+        <div className="dsh-hero-side">
           <Donut value={occupancy} label="Occupancy" />
-          <dl className="rf-mini">
+          <dl className="dsh-mini">
             <div><dt>Occupied</dt><dd>{occupied}</dd></div>
             <div><dt>Vacant</dt><dd>{vacant}</dd></div>
             <div><dt>Units</dt><dd>{units}</dd></div>
@@ -172,50 +172,50 @@ export function ModernDashboard() {
         </div>
       </section>
 
-      <section className="rf-stats" aria-label="Portfolio summary">
+      <section className="dsh-stats" aria-label="Portfolio summary">
         <Stat icon="alert" tone={arrears > 0 ? "bad" : "good"} label="Arrears" value={formatMoney(arrears)} hint={arrears > 0 ? "Overdue and unpaid" : "Nothing overdue"} href="/ledger" />
         <Stat icon="users" tone="info" label="Tenants" value={String(tenants)} hint="On file" href="/tenants" />
         <Stat icon="building2" tone="info" label="Properties" value={String(properties)} hint={`${units} unit${units === 1 ? "" : "s"} total`} href="/properties" />
         <Stat icon="trendingUp" tone={rateTone} label="Collection rate" value={`${Math.round(rate)}%`} hint={rate >= 90 ? "On target" : rate >= 60 ? "Keep an eye on it" : "Below target"} href="/reports" />
       </section>
 
-      <div className="rf-grid">
-        <div className="rf-col">
-          <section className="rf-card" aria-labelledby="rf-trend-h">
-            <div className="rf-card-head">
+      <div className="dsh-grid">
+        <div className="dsh-col">
+          <section className="dsh-card" aria-labelledby="dsh-trend-h">
+            <div className="dsh-card-head">
               <div>
-                <h2 id="rf-trend-h">Collections trend</h2>
-                <p className="rf-muted">Completed payments received per month</p>
+                <h2 id="dsh-trend-h">Collections trend</h2>
+                <p className="dsh-muted">Completed payments received per month</p>
               </div>
-              <div className="rf-seg" role="group" aria-label="Chart range">
+              <div className="dsh-seg" role="group" aria-label="Chart range">
                 {([6, 12] as const).map(r => (
                   <button key={r} type="button" className={range === r ? "on" : ""} aria-pressed={range === r} onClick={() => { setRange(r); setActive(null); }}>{r}M</button>
                 ))}
               </div>
             </div>
-            {payments.isPending ? <div className="rf-chart-empty">Loading payments…</div>
-              : payments.isError ? <div className="rf-chart-empty">Could not load payment history. <button className="text-button" onClick={() => payments.refetch()}>Try again</button></div>
-              : !trendHasData ? <div className="rf-chart-empty">No completed payments in the last {range} months yet.</div>
+            {payments.isPending ? <div className="dsh-chart-empty">Loading payments…</div>
+              : payments.isError ? <div className="dsh-chart-empty">Could not load payment history. <button className="text-button" onClick={() => payments.refetch()}>Try again</button></div>
+              : !trendHasData ? <div className="dsh-chart-empty">No completed payments in the last {range} months yet.</div>
               : <TrendChart points={trend} target={expected} active={active} setActive={setActive} />}
           </section>
 
-          <section className="rf-card" aria-labelledby="rf-recent-h">
-            <div className="rf-card-head">
-              <h2 id="rf-recent-h">Recent payments</h2>
-              <Link className="rf-link" href="/payments">View all</Link>
+          <section className="dsh-card" aria-labelledby="dsh-recent-h">
+            <div className="dsh-card-head">
+              <h2 id="dsh-recent-h">Recent payments</h2>
+              <Link className="dsh-link" href="/payments">View all</Link>
             </div>
-            {recent.length === 0 ? <p className="rf-empty">No payments recorded yet. They appear here as soon as M-Pesa or manual payments land.</p> : (
-              <ul className="rf-list">
+            {recent.length === 0 ? <p className="dsh-empty">No payments recorded yet. They appear here as soon as M-Pesa or manual payments land.</p> : (
+              <ul className="dsh-list">
                 {recent.map((p, i) => {
                   const name = stringValue(p.tenant_name) || "Unknown payer";
                   return (
                     <li key={stringValue(p.id) || i}>
-                      <span className="rf-avatar" aria-hidden="true">{name.trim().charAt(0).toUpperCase()}</span>
-                      <div className="rf-li-main">
+                      <span className="dsh-avatar" aria-hidden="true">{name.trim().charAt(0).toUpperCase()}</span>
+                      <div className="dsh-li-main">
                         <strong>{name}</strong>
-                        <span className="rf-muted">{[stringValue(p.unit_code), stringValue(p.method), formatDate(p.payment_date)].filter(Boolean).join(" · ")}</span>
+                        <span className="dsh-muted">{[stringValue(p.unit_code), stringValue(p.method), formatDate(p.payment_date)].filter(Boolean).join(" · ")}</span>
                       </div>
-                      <span className="rf-amount">+{formatMoney(p.amount)}</span>
+                      <span className="dsh-amount">+{formatMoney(p.amount)}</span>
                     </li>
                   );
                 })}
@@ -224,22 +224,22 @@ export function ModernDashboard() {
           </section>
         </div>
 
-        <aside className="rf-col">
-          <section className="rf-card" aria-labelledby="rf-attn-h">
-            <div className="rf-card-head">
-              <h2 id="rf-attn-h">Needs attention</h2>
-              {attention.length > 0 && <span className="rf-badge">{attention.length}</span>}
+        <aside className="dsh-col">
+          <section className="dsh-card" aria-labelledby="dsh-attn-h">
+            <div className="dsh-card-head">
+              <h2 id="dsh-attn-h">Needs attention</h2>
+              {attention.length > 0 && <span className="dsh-badge">{attention.length}</span>}
             </div>
             {attention.length === 0 ? (
-              <div className="rf-allclear"><Icon name="checkCircle" size={22} /><div><strong>All clear</strong><span className="rf-muted">No arrears, reviews or open requests.</span></div></div>
+              <div className="dsh-allclear"><Icon name="checkCircle" size={22} /><div><strong>All clear</strong><span className="dsh-muted">No arrears, reviews or open requests.</span></div></div>
             ) : (
-              <ul className="rf-attn">
+              <ul className="dsh-attn">
                 {attention.map(item => (
                   <li key={item.title}>
-                    <Link href={item.href} className={`rf-attn-item rf-tone-${item.tone}`}>
-                      <span className="rf-attn-icon" aria-hidden="true"><Icon name={item.icon} size={18} /></span>
-                      <span className="rf-li-main"><strong>{item.title}</strong><span className="rf-muted">{item.detail}</span></span>
-                      <span className="rf-attn-cta">{item.cta}<Icon name="chevronRight" size={14} /></span>
+                    <Link href={item.href} className={`dsh-attn-item dsh-tone-${item.tone}`}>
+                      <span className="dsh-attn-icon" aria-hidden="true"><Icon name={item.icon} size={18} /></span>
+                      <span className="dsh-li-main"><strong>{item.title}</strong><span className="dsh-muted">{item.detail}</span></span>
+                      <span className="dsh-attn-cta">{item.cta}<Icon name="chevronRight" size={14} /></span>
                     </Link>
                   </li>
                 ))}
@@ -247,9 +247,9 @@ export function ModernDashboard() {
             )}
           </section>
 
-          <section className="rf-card" aria-labelledby="rf-qa-h">
-            <div className="rf-card-head"><h2 id="rf-qa-h">Quick actions</h2></div>
-            <div className="rf-actions">
+          <section className="dsh-card" aria-labelledby="dsh-qa-h">
+            <div className="dsh-card-head"><h2 id="dsh-qa-h">Quick actions</h2></div>
+            <div className="dsh-actions">
               <QuickAction href="/payments" icon="creditCard" label="Record payment" />
               <QuickAction href="/tenants" icon="users" label="Add tenant" />
               <QuickAction href="/leases" icon="filePlus" label="New lease" />
@@ -268,19 +268,19 @@ function PageTop({ onRefresh, refreshing, onExport, unmatched = 0, updatedAt }: 
   const hour = new Date().getHours();
   const date = new Intl.DateTimeFormat("en-KE", { weekday: "long", day: "numeric", month: "long" }).format(new Date());
   return (
-    <header className="rf-top">
+    <header className="dsh-top">
       <div>
-        <p className="rf-eyebrow">{date}</p>
+        <p className="dsh-eyebrow">{date}</p>
         <h1>{greeting(hour)}</h1>
-        <p className="rf-muted">Here is how your rentals are doing.{updatedAt ? ` Updated ${new Intl.DateTimeFormat("en-KE", { hour: "2-digit", minute: "2-digit" }).format(updatedAt)}.` : ""}</p>
+        <p className="dsh-muted">Here is how your rentals are doing.{updatedAt ? ` Updated ${new Intl.DateTimeFormat("en-KE", { hour: "2-digit", minute: "2-digit" }).format(updatedAt)}.` : ""}</p>
       </div>
       {onRefresh && (
-        <div className="rf-top-actions">
-          <button type="button" className="rf-btn" onClick={onRefresh} disabled={refreshing} aria-label="Refresh dashboard">
-            <Icon name="refresh" size={16} className={refreshing ? "rf-spin" : ""} /><span>Refresh</span>
+        <div className="dsh-top-actions">
+          <button type="button" className="dsh-btn" onClick={onRefresh} disabled={refreshing} aria-label="Refresh dashboard">
+            <Icon name="refresh" size={16} className={refreshing ? "dsh-spin" : ""} /><span>Refresh</span>
           </button>
-          <button type="button" className="rf-btn" onClick={onExport}><Icon name="download" size={16} /><span>Export CSV</span></button>
-          <Link className="rf-btn rf-btn-primary" href="/payments/review">Review unmatched{unmatched > 0 && <span className="rf-count">{unmatched}</span>}</Link>
+          <button type="button" className="dsh-btn" onClick={onExport}><Icon name="download" size={16} /><span>Export CSV</span></button>
+          <Link className="dsh-btn dsh-btn-primary" href="/payments/review">Review unmatched{unmatched > 0 && <span className="dsh-count">{unmatched}</span>}</Link>
         </div>
       )}
     </header>
@@ -289,25 +289,25 @@ function PageTop({ onRefresh, refreshing, onExport, unmatched = 0, updatedAt }: 
 
 function Stat({ icon, tone, label, value, hint, href }: { icon: string; tone: string; label: string; value: string; hint: string; href: string }) {
   return (
-    <Link href={href} className="rf-stat">
-      <span className={`rf-stat-icon rf-tone-${tone}`} aria-hidden="true"><Icon name={icon} size={18} /></span>
-      <span className="rf-stat-body"><span className="rf-stat-label">{label}</span><span className="rf-stat-value">{value}</span><span className="rf-muted">{hint}</span></span>
+    <Link href={href} className="dsh-stat">
+      <span className={`dsh-stat-icon dsh-tone-${tone}`} aria-hidden="true"><Icon name={icon} size={18} /></span>
+      <span className="dsh-stat-body"><span className="dsh-stat-label">{label}</span><span className="dsh-stat-value">{value}</span><span className="dsh-muted">{hint}</span></span>
     </Link>
   );
 }
 
 function QuickAction({ href, icon, label }: { href: string; icon: string; label: string }) {
-  return <Link href={href} className="rf-action"><span aria-hidden="true"><Icon name={icon} size={18} /></span>{label}</Link>;
+  return <Link href={href} className="dsh-action"><span aria-hidden="true"><Icon name={icon} size={18} /></span>{label}</Link>;
 }
 
 function Donut({ value, label }: { value: number; label: string }) {
   const r = 42;
   const c = 2 * Math.PI * r;
   return (
-    <div className="rf-donut" role="img" aria-label={`${label} ${value}%`}>
+    <div className="dsh-donut" role="img" aria-label={`${label} ${value}%`}>
       <svg viewBox="0 0 100 100" aria-hidden="true">
-        <circle cx="50" cy="50" r={r} className="rf-donut-track" />
-        <circle cx="50" cy="50" r={r} className="rf-donut-fill" strokeDasharray={`${(value / 100) * c} ${c}`} transform="rotate(-90 50 50)" />
+        <circle cx="50" cy="50" r={r} className="dsh-donut-track" />
+        <circle cx="50" cy="50" r={r} className="dsh-donut-fill" strokeDasharray={`${(value / 100) * c} ${c}`} transform="rotate(-90 50 50)" />
       </svg>
       <div><strong>{value}%</strong><span>{label}</span></div>
     </div>
@@ -327,22 +327,22 @@ function TrendChart({ points, target, active, setActive }: { points: TrendPoint[
   const fp = points[focus];
 
   return (
-    <div className="rf-chart">
-      <div className="rf-chart-readout" aria-live="polite">
+    <div className="dsh-chart">
+      <div className="dsh-chart-readout" aria-live="polite">
         <strong>{formatMoney(fp.collected)}</strong>
-        <span className="rf-muted">{fp.label} · {fp.count} payment{fp.count === 1 ? "" : "s"}</span>
+        <span className="dsh-muted">{fp.label} · {fp.count} payment{fp.count === 1 ? "" : "s"}</span>
       </div>
       <svg viewBox={`0 0 ${W} ${H}`} role="group" aria-label="Collected rent per month" onMouseLeave={() => setActive(null)}>
         {ticks.map(t => (
           <g key={t}>
-            <line x1={pad.l} x2={W - pad.r} y1={y(t)} y2={y(t)} className="rf-grid-line" />
-            <text x={pad.l - 8} y={y(t) + 4} textAnchor="end" className="rf-axis">{t === 0 ? "0" : compactMoney(t).replace("KES ", "")}</text>
+            <line x1={pad.l} x2={W - pad.r} y1={y(t)} y2={y(t)} className="dsh-grid-line" />
+            <text x={pad.l - 8} y={y(t) + 4} textAnchor="end" className="dsh-axis">{t === 0 ? "0" : compactMoney(t).replace("KES ", "")}</text>
           </g>
         ))}
         {target > 0 && (
           <g>
-            <line x1={pad.l} x2={W - pad.r} y1={y(target)} y2={y(target)} className="rf-target" />
-            <text x={W - pad.r} y={y(target) - 6} textAnchor="end" className="rf-axis">This month&apos;s expected</text>
+            <line x1={pad.l} x2={W - pad.r} y1={y(target)} y2={y(target)} className="dsh-target" />
+            <text x={W - pad.r} y={y(target) - 6} textAnchor="end" className="dsh-axis">This month&apos;s expected</text>
           </g>
         )}
         {points.map((p, i) => {
@@ -351,10 +351,10 @@ function TrendChart({ points, target, active, setActive }: { points: TrendPoint[
           return (
             <g key={p.key} onMouseEnter={() => setActive(i)}>
               <rect x={pad.l + slot * i} y={pad.t} width={slot} height={innerH} fill="transparent" />
-              <rect x={x} y={pad.t + innerH - h} width={bar} height={h} rx="5" className={i === focus ? "rf-bar on" : "rf-bar"}
+              <rect x={x} y={pad.t + innerH - h} width={bar} height={h} rx="5" className={i === focus ? "dsh-bar on" : "dsh-bar"}
                 tabIndex={0} role="img" aria-label={`${p.label}: ${formatMoney(p.collected)} from ${p.count} payments`}
                 onFocus={() => setActive(i)} onBlur={() => setActive(null)} />
-              <text x={x + bar / 2} y={H - 8} textAnchor="middle" className={i === focus ? "rf-axis rf-axis-on" : "rf-axis"}>{p.label}</text>
+              <text x={x + bar / 2} y={H - 8} textAnchor="middle" className={i === focus ? "dsh-axis dsh-axis-on" : "dsh-axis"}>{p.label}</text>
             </g>
           );
         })}
