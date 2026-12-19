@@ -137,3 +137,24 @@
 /* Let attention items wrap instead of truncating important text. */
 .dsh-attn-item .dsh-li-main strong, .dsh-attn-item .dsh-li-main .dsh-muted { white-space: normal; overflow: visible; text-overflow: clip; }
 .dsh-attn-item { align-items: flex-start; }
+
+/* Platform overview additions */
+.dsh-hero-link { font-size: 0.86rem; font-weight: 600; color: #d7f7c2; }
+.dsh-hero-link:hover { text-decoration: underline; }
+.dsh-stack { display: flex; height: 14px; border-radius: 999px; overflow: hidden; background: var(--dsh-soft); gap: 2px; }
+.dsh-stack span { display: block; height: 100%; }
+.dsh-legend { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 4px; }
+.dsh-legend li { display: grid; grid-template-columns: 14px 1fr auto 48px; align-items: center; gap: 10px; padding: 8px 4px; border-bottom: 1px solid var(--line); font-size: 0.92rem; }
+.dsh-legend li:last-child { border-bottom: 0; }
+.dsh-legend .dsh-muted:last-child { text-align: right; }
+.dsh-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+/* Tenant dashboard additions */
+.dsh-li-end { display: grid; justify-items: end; gap: 4px; }
+.dsh-amount-plain { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dsh-facts { margin: 0; display: grid; gap: 2px; }
+.dsh-facts div { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.dsh-facts div:last-child { border-bottom: 0; }
+.dsh-facts dt { color: var(--muted); font-size: 0.84rem; }
+.dsh-facts dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.dsh-dash .inline-form .form-grid { margin-bottom: 12px; }

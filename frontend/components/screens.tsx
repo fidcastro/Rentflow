@@ -15,6 +15,7 @@ import { useAccountContext } from "@/components/account-context";
 import { EmptyState, ErrorState, Field, Loading, StatusPill, TenantSkeleton } from "@/components/ui";
 import { Icon } from "@/components/icons";
 import { ModernDashboard } from "@/components/dashboard";
+import { TenantDashboard } from "@/components/tenant-dashboard";
 
 type ScreenKind = "dashboard" | "properties" | "units" | "tenants" | "leases" | "ledger" | "payments" | "review" | "reports" | "tenant" | "tenantPayments" | "maintenance" | "maintenanceDetail" | "maintenanceManage";
 type SelectSource = "properties" | "units" | "tenants";
@@ -622,7 +623,7 @@ export function Screen({ kind }: { kind: ScreenKind }) {
   const tenantScreen = kind === "tenant" || kind === "tenantPayments";
   if (tenant && !tenantScreen) return <div className="session-loading"><h1>This view isn’t available for your account.</h1><p className="muted">Tenant accounts can only view their own balance, invoices, payment history and M-Pesa payment form.</p><Link className="button button-outline" href="/tenant">Go to your account</Link></div>;
   if (!tenant && tenantScreen) return <div className="session-loading"><h1>Tenant account view</h1><p className="muted">This page is available to a tenant account.</p><Link className="button button-outline" href="/dashboard">Go to dashboard</Link></div>;
-  if (tenant) return <TenantHome paymentsOnly={kind === "tenantPayments"} />;
+  if (tenant) return kind === "tenantPayments" ? <TenantHome paymentsOnly /> : <TenantDashboard />;
   switch (kind) {
     case "dashboard": return <ModernDashboard />;
     case "properties": case "units": case "tenants": case "leases": return <EntityManager name={kind} />;

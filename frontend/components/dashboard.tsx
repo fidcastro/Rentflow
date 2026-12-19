@@ -78,7 +78,7 @@ function useDashboardData(accountId?: string) {
   return { summary, payments, leases, maintenance, unmatched };
 }
 
-export function ModernDashboard() {
+export function ModernDashboard({ variant = "landlord" }: { variant?: "landlord" | "agent" }) {
   const { managedAccount } = useAccountContext();
   const accountId = managedAccount?.id;
   const { summary, payments, leases, maintenance, unmatched } = useDashboardData(accountId);
@@ -91,8 +91,8 @@ export function ModernDashboard() {
   const paymentRows = useMemo(() => payments.data ?? [], [payments.data]);
   const trend = useMemo(() => buildTrend(paymentRows, range, today), [paymentRows, range, today]);
 
-  if (summary.isPending) return <><PageTop /><DashboardSkeleton /></>;
-  if (summary.isError) return <><PageTop /><ErrorState message={(summary.error as Error)?.message || "The API could not return the dashboard."} onRetry={() => summary.refetch()} /></>;
+  if (summary.isPending) return <><PageTop variant={variant} /><DashboardSkeleton /></>;
+  if (summary.isError) return <><PageTop variant={variant} /><ErrorState message={(summary.error as Error)?.message || "The API could not return the dashboard."} onRetry={() => summary.refetch()} /></>;
 
   const expected = num(firstValue(data, ["expected_this_month"]));
   const collected = num(firstValue(data, ["collected_this_month"]));
@@ -147,7 +147,7 @@ export function ModernDashboard() {
 
   return (
     <div className="dsh-dash">
-      <PageTop onRefresh={refresh} refreshing={refreshing} onExport={exportCsv} unmatched={unmatchedCount} updatedAt={summary.dataUpdatedAt} />
+      <PageTop variant={variant} onRefresh={refresh} refreshing={refreshing} onExport={exportCsv} unmatched={unmatchedCount} updatedAt={summary.dataUpdatedAt} />
 
       <section className="dsh-hero" aria-label="This month's collection">
         <div className="dsh-hero-main">
@@ -251,10 +251,10 @@ export function ModernDashboard() {
             <div className="dsh-card-head"><h2 id="dsh-qa-h">Quick actions</h2></div>
             <div className="dsh-actions">
               <QuickAction href="/payments" icon="creditCard" label="Record payment" />
-              <QuickAction href="/tenants" icon="users" label="Add tenant" />
-              <QuickAction href="/leases" icon="filePlus" label="New lease" />
-              <QuickAction href="/units" icon="door" label="Add unit" />
-              <QuickAction href="/properties" icon="building2" label="Add property" />
+              <QuickAction href="/tenants" icon="users" label={variant === "agent" ? "Tenants" : "Add tenant"} />
+              <QuickAction href="/leases" icon="filePlus" label={variant === "agent" ? "Leases" : "New lease"} />
+              {variant === "agent" ? <QuickAction href="/maintenance/manage" icon="wrench" label="Maintenance" /> : <QuickAction href="/units" icon="door" label="Add unit" />}
+              {variant !== "agent" && <QuickAction href="/properties" icon="building2" label="Add property" />}
               <QuickAction href="/reports" icon="fileText" label="Reports" />
             </div>
           </section>
@@ -264,7 +264,7 @@ export function ModernDashboard() {
   );
 }
 
-function PageTop({ onRefresh, refreshing, onExport, unmatched = 0, updatedAt }: { onRefresh?: () => void; refreshing?: boolean; onExport?: () => void; unmatched?: number; updatedAt?: number }) {
+function PageTop({ variant = "landlord", onRefresh, refreshing, onExport, unmatched = 0, updatedAt }: { variant?: "landlord" | "agent"; onRefresh?: () => void; refreshing?: boolean; onExport?: () => void; unmatched?: number; updatedAt?: number }) {
   const hour = new Date().getHours();
   const date = new Intl.DateTimeFormat("en-KE", { weekday: "long", day: "numeric", month: "long" }).format(new Date());
   return (
@@ -272,7 +272,7 @@ function PageTop({ onRefresh, refreshing, onExport, unmatched = 0, updatedAt }: 
       <div>
         <p className="dsh-eyebrow">{date}</p>
         <h1>{greeting(hour)}</h1>
-        <p className="dsh-muted">Here is how your rentals are doing.{updatedAt ? ` Updated ${new Intl.DateTimeFormat("en-KE", { hour: "2-digit", minute: "2-digit" }).format(updatedAt)}.` : ""}</p>
+        <p className="dsh-muted">{variant === "agent" ? "Here is how the properties assigned to you are doing." : "Here is how your rentals are doing."}{updatedAt ? ` Updated ${new Intl.DateTimeFormat("en-KE", { hour: "2-digit", minute: "2-digit" }).format(updatedAt)}.` : ""}</p>
       </div>
       {onRefresh && (
         <div className="dsh-top-actions">
